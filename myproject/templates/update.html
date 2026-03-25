@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block body %}
+<h2>Update Member</h2>
+<form method="post">
+  {% csrf_token %}
+  <div class="mb-3">
+    <label class="form-label">First Name</label>
+    <input type="text" name="fname" value="{{ member.fname }}" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Last Name</label>
+    <input type="text" name="lname" value="{{ member.lname }}" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Email</label>
+    <input type="email" name="email" value="{{ member.email }}" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Contact</label>
+    <input type="text" name="contact" value="{{ member.contact }}" class="form-control" required>
+  </div>
+  <button type="submit" class="btn btn-success">Save changes</button>
+  <a href="{% url 'home' %}" class="btn btn-secondary ms-2">Cancel</a>
+</form>
+{% endblock body %}
